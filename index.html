@@ -95,6 +95,7 @@ p{color:var(--mut);line-height:1.8}
 #road svg polyline{filter:drop-shadow(0 0 4px #fff)}#road .node{box-shadow:0 0 0 3px #fff4}#road .node.cur{box-shadow:0 0 18px 6px #f0b642aa}
 @media (prefers-reduced-motion:reduce){.deco.float,.star.blink{animation:none}}
 </style>
+<script>addEventListener('error',function(e){if(!e.message)return;var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.dir='ltr';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#a11;color:#fff;font:14px monospace;padding:10px;word-break:break-all';d.onclick=function(){d.remove()};document.documentElement.appendChild(d)}d.textContent='ERROR: '+e.message+' @'+e.lineno+':'+e.colno});</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#140c24">
