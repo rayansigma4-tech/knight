@@ -414,7 +414,7 @@ function drawMap(){
   const cur=st.find(s=>s.now);
   $('mapSub').textContent=!cur?'همهٔ سرزمین‌ها فتح شدند!':cur.done?'برای باز شدن راه، پرادعاها را هم شکست بده 😤':cur.side?'پرادعاها ساکت شدند؛ حالا قهرمان کشور!':`${fa(won)} از ${fa(st.length)} قهرمان شکست خورده`;
   const go=(s,side)=>{if(s.locked){$('mapSub').textContent='🔒 اول قهرمان و پرادعاهای سرزمین قبلی را شکست بده.';return}
-    try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch(e){}travel(s,side)};
+    travel(s,side)};
   $('lands').replaceChildren(...st.map(s=>{const c=COUNTRIES[s.i],b=document.createElement('button');
     b.style.left=SPOTS[s.n][0]*100+'%';b.style.top=`calc(${SPOTS[s.n][1]*100}% + 12px)`;if(s.now)b.className='sel';if(s.locked)b.classList.add('locked');
     b.innerHTML=`<b>${s.locked?'🔒 ':s.done?'✅ ':''}${c.f} ${c.n}</b><br><span style="color:var(--gold)">${'★'.repeat(ARMY[s.i].stars)}</span><br><small>${c.boss}</small>`;
@@ -868,7 +868,7 @@ function drawDuel(){
 $('bDuel').onclick=()=>show('duel');$('bShop').onclick=()=>show('shop');
 $('duelBack').onclick=$('shopBack').onclick=()=>show('home');
 $('oNo').onclick=()=>{newOffer();drawDuel();sfx('roll')};
-$('oYes').onclick=()=>{const o=offer;try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch(e){}startFight(o.land,false,o)};
+$('oYes').onclick=()=>{const o=offer;startFight(o.land,false,o)};
 
 /* ---------- the aliens: 6 worlds x 6 stages x 3 foes ---------- */
 const WORLDS=[['ماه سرخ','#5a1f3c','#c0574f','#4a2431','#ff8a7a'],['جنگل بلوری','#0f3b4a','#2f9c8f','#14423f','#6fe8c8'],['دشت زهر','#22351a','#8aa33a','#2f3d1c','#c6f04e'],
@@ -1000,7 +1000,7 @@ function stageInfo(){
   $('alienGo').textContent='شروع مرحلهٔ '+fa(picked+1);
 }
 $('bAlien').onclick=()=>show('alien');$('alienBack').onclick=()=>show('home');
-$('alienGo').onclick=()=>{try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch(e){}startFight(0,false,null,{stage:picked})};
+$('alienGo').onclick=()=>{startFight(0,false,null,{stage:picked})};
 
 /* ---------- rain ---------- */
 function clouds(gy){
@@ -1125,7 +1125,7 @@ const TUT=[
  ['نزدیکش برو و «هل» بده',(t)=>t.shoved],
  ['خشمت پر شد! دکمهٔ 🔥 رو بزن',(t)=>t.raged]];
 function startTutorial(after){
-  try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch(e){}
+  
   startFight(S.look.nat,false,null,null,{step:0,moved:0,hits:0,blocks:0,after});
 }
 function tutStep(dt){
