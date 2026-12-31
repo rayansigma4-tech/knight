@@ -21,10 +21,6 @@ p{color:var(--mut);line-height:1.8}
 #root{position:fixed;top:0;left:0;overflow:hidden;transform-origin:0 0}
 .scr{max-width:900px;height:100%;padding:10px}
 .scr.on{display:grid}
-#home{row-gap:4px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto auto auto auto auto;column-gap:16px;align-content:center}
-#home>*{grid-column:1}
-#home>h1{grid-row:2}#home>p{grid-row:3}#bPlay{grid-row:4}#bEdit{grid-row:5}#bTut{grid-row:6}#more{grid-row:7;margin-top:0}
-#homeCv{grid-column:2!important;grid-row:1/-1;justify-self:center;align-self:center;max-height:80%;max-width:100%;min-height:0}
 #edit{grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:12px}
 #editCv{grid-column:1;grid-row:1/3;width:100%;height:100%;min-height:0;object-fit:contain;background:var(--card);border-radius:16px}
 #nameIn{grid-column:1;grid-row:3;min-width:0}#bDone{grid-column:1;grid-row:4}
@@ -71,8 +67,6 @@ p{color:var(--mut);line-height:1.8}
 #pad #rage{right:100px;bottom:156px;width:58px;height:58px;opacity:.65}
 #pad #rage.full{opacity:1;border-color:#ffe45c;box-shadow:0 0 16px #ff7a2a;animation:pulse .5s infinite alternate}
 @keyframes pulse{to{transform:scale(1.1)}}
-#home>.snd{grid-column:1;grid-row:8;justify-self:center;align-self:start;margin-top:8px;padding:4px 14px}
-#home h1{font-size:1.7rem}#home p{font-size:.85rem;line-height:1.6}#home button{padding-top:7px;padding-bottom:7px}#home>.snd{margin-top:0}
 #coachBox{display:none;position:absolute;z-index:3;top:48px;left:50%;transform:translateX(-50%);direction:rtl;background:#171b2eee;border:2px solid var(--gold);border-radius:14px;padding:6px 10px;gap:10px;align-items:center;white-space:nowrap;font-size:.9rem}
 #coachBox button{padding:2px 8px;font-size:.8rem}#fight.tut #coachBox{display:flex}
 #rideUI{display:none}#fight.riding #rideUI{display:block}#fight.riding #hud,#fight.riding #pad,#fight.riding #coachBox{display:none!important}
@@ -124,6 +118,22 @@ p{color:var(--mut);line-height:1.8}
 #cave [data-c]{position:absolute;width:60px;height:60px;border-radius:14px;padding:0;font-size:1.3rem;background:#171b2ecc;border:2px solid #fff6;touch-action:none}
 #cave [data-c="0,-1"]{left:70px;bottom:128px}#cave [data-c="-1,0"]{left:8px;bottom:68px}#cave [data-c="1,0"]{left:132px;bottom:68px}#cave [data-c="0,1"]{left:70px;bottom:8px}
 #cAct{position:absolute;right:16px;bottom:24px;width:96px;height:96px;border-radius:50%;background:#f0b642d0;font-weight:900;color:#221a06}
+#home{max-width:none;padding:0;position:relative;direction:rtl}#home.on{display:block}
+#homeBg{position:absolute;inset:0;width:100%;height:100%}
+#hmPanel{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:min(320px,46%);display:flex;flex-direction:column;gap:7px;text-align:center;padding:10px 14px 14px;background:linear-gradient(160deg,#1c1638d9,#120c26cc);border:2px solid #f0b642aa;border-radius:20px;box-shadow:0 8px 30px #0009,inset 0 0 22px #f0b64222}
+#hmCrown{font-size:1.3rem;line-height:1;margin-bottom:-6px;animation:hmFloat 2.4s ease-in-out infinite}
+#hmPanel h1{font-size:2.2rem;line-height:1.35;margin:0;background:linear-gradient(180deg,#fff6cf 15%,#f0b642 55%,#a8651a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0008)}
+#hmRule{display:flex;align-items:center;gap:8px;color:var(--gold);margin:-6px 0 0;font-size:.85rem}#hmRule:before,#hmRule:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#f0b64200,#f0b642,#f0b64200)}
+#hmPanel button{padding:7px 8px;margin:0}
+#hmPanel #bPlay{font-size:1.2rem;padding:10px;background:linear-gradient(180deg,#ffd877,#f0a92e 55%,#d9851c);border-color:#fff0b8;box-shadow:0 4px 0 #8a5210,0 0 18px #f0b64288;animation:hmGlow 1.6s ease-in-out infinite alternate}
+.hmRow{display:flex;gap:7px}.hmRow button{flex:1;background:#362d63;border-color:#8d7fd0;font-size:.9rem}
+#hmPanel #more{display:flex;gap:7px;margin:0}#hmPanel #more button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:.72rem;background:#2a2250;border-color:#5b4f99;line-height:1.5}#more i{font-style:normal;font-size:1.25rem}
+#hmPanel button:active{transform:translateY(2px)}
+#hmChips{position:absolute;left:58px;top:10px;display:flex;gap:6px;font-size:.78rem;font-weight:700}
+#hmChips span{background:#120c26cc;border:1px solid #f0b64277;border-radius:20px;padding:3px 10px;white-space:nowrap}
+#home>.snd{position:absolute;left:10px;top:8px;padding:3px 10px;background:#120c26cc}
+@keyframes hmFloat{50%{transform:translateY(-4px)}}
+@keyframes hmGlow{to{box-shadow:0 4px 0 #8a5210,0 0 30px #ffd877cc}}
 </style>
 <script>addEventListener('error',function(e){if(!e.message)return;var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.dir='ltr';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#a11;color:#fff;font:14px monospace;padding:10px;word-break:break-all';d.onclick=function(){d.remove()};document.documentElement.appendChild(d)}d.textContent='ERROR: '+e.message+' @'+e.lineno+':'+e.colno});</script>
 <link rel="manifest" href="manifest.json">
@@ -134,14 +144,17 @@ p{color:var(--mut);line-height:1.8}
 <body>
 <div id="root">
 
-<section class="scr on" id="home" style="text-align:center">
-  <h1>راه شوالیه</h1>
-  <p>شوالیه‌ات را بساز، نمایندهٔ کشورت شو و قهرمان‌های دیگر سرزمین‌ها را شکست بده.</p>
-  <canvas id="homeCv" width="300" height="320"></canvas>
-  <button class="main" id="bPlay">شروع ماجرا</button>
-  <button id="bEdit">ساخت و ویرایش شوالیه</button>
-  <button id="bTut" style="padding:6px">🎓 آموزش</button>
-  <div id="more"><button id="bDuel">🔥 جنگ مذهبی</button><button id="bAlien">👽 بیگانگان</button><button id="bShop">🛒 فروشگاه</button></div>
+<section class="scr on" id="home">
+  <canvas id="homeBg"></canvas>
+  <div id="hmChips"><span id="hmName"></span><span id="hmCoins"></span><span id="hmChap"></span></div>
+  <div id="hmPanel">
+    <div id="hmCrown">👑</div>
+    <h1>راه شوالیه</h1>
+    <div id="hmRule">⚔</div>
+    <button class="main" id="bPlay">⚔️ شروع ماجرا</button>
+    <div class="hmRow"><button id="bEdit">🎨 شوالیه‌ام</button><button id="bTut">🎓 آموزش</button></div>
+    <div id="more"><button id="bDuel"><i>🔥</i>جنگ مذهبی</button><button id="bAlien"><i>👽</i>بیگانگان</button><button id="bShop"><i>🛒</i>فروشگاه</button></div>
+  </div>
   <button class="snd">🔊</button>
 </section>
 
@@ -410,7 +423,7 @@ function figure(cv,full){
 
 /* ---------- screens ---------- */
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id));
-  if(id=='home')figure($('homeCv'),true);if(id=='edit')editor();if(id=='map'){drawMap();iceDoor()}if(id=='icemap')iceMapShow();if(id=='duel')drawDuel();if(id=='shop')drawShop();if(id=='alien')drawGalaxy();if(id=='temple')drawTemple()}
+  if(id=='home')homeShow();if(id=='edit')editor();if(id=='map'){drawMap();iceDoor()}if(id=='icemap')iceMapShow();if(id=='duel')drawDuel();if(id=='shop')drawShop();if(id=='alien')drawGalaxy();if(id=='temple')drawTemple()}
 function modal(t,p,b,fn){$('mT').textContent=t;$('mP').textContent=p;$('mB').textContent=b;$('modal').style.display='grid';$('mB').onclick=()=>{$('modal').style.display='none';fn&&fn()}}
 let cat='nat';
 function editor(){
@@ -1939,6 +1952,45 @@ function caveFromRoad(){
   cancelAnimationFrame(iraf);ik={};const s=iceSave();
   caveStart(()=>{s.cave=true;s.room=0;save();show('ice');iceResize();play('ice');iceLabels();isay('از غار بیرون اومدی!',2);
     let last=performance.now();const loop=now=>{const dt=Math.max(0,Math.min(.033,(now-last)/1000));last=now;if(!I)return;iceUpdate(dt);if(I&&!I.inCave){iceRender();iraf=requestAnimationFrame(loop)}};I.inCave=false;iraf=requestAnimationFrame(loop)},s.room||0);
+}
+
+/* ---------- the animated main menu ---------- */
+let hmRaf=0;
+function homeShow(){
+  $('hmCoins').textContent='🪙 '+fa(S.coins);
+  $('hmChap').textContent=S.ice?.done?'🏆 فصل ۲ تمام شد':S.chapter1?'❄️ فصل دوم':'📖 فصل اول';
+  $('hmName').textContent='🛡 '+S.name;
+  cancelAnimationFrame(hmRaf);const loop=()=>{if(!$('home').classList.contains('on'))return;homePaint();hmRaf=requestAnimationFrame(loop)};loop();
+}
+function homePaint(){
+  const c=$('homeBg'),w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!=w*2||c.height!=h*2){c.width=w*2;c.height=h*2}
+  const g=c.getContext('2d'),t=performance.now()/1000,flag=COUNTRIES[S.look.nat].c;g.setTransform(2,0,0,2,0,0);
+  const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#0b0d2a');sky.addColorStop(.45,'#3a1f5c');sky.addColorStop(.72,'#b4486a');sky.addColorStop(1,'#f4a64c');g.fillStyle=sky;g.fillRect(0,0,w,h);
+  for(let i=0;i<70;i++){g.globalAlpha=.35+.65*Math.abs(Math.sin(t*(.6+(i%5)*.3)+i));oval(g,(i*137.5)%w,(i*61.3)%(h*.5),.7+(i%3)*.5,.7+(i%3)*.5,'#fff')}g.globalAlpha=1;
+  const s=(t%7)/.8;if(s<1){const x=w*.55-s*w*.3,y=h*.08+s*h*.18;g.globalAlpha=1-s;line(g,'#fff',2,[[x,y],[x+46,y-22]]);g.globalAlpha=1}
+  const mx=w*.1,my=h*.2;oval(g,mx,my,50,50,'#ffe9b022');oval(g,mx,my,38,38,'#ffe9b033');oval(g,mx,my,27,27,'#ffeec2');[[-8,-6,6],[9,5,4],[-2,11,3]].forEach(a=>oval(g,mx+a[0],my+a[1],a[2],a[2],'#e8d49a'));
+  // drifting clouds
+  [[.2,.3,9],[.6,.17,14],[.85,.42,7]].forEach(([px,py,v])=>{const x=((px*w+t*v)%(w+200))-100,y=py*h;g.globalAlpha=.22;[[0,0,40,13],[30,-8,30,14],[60,2,36,11]].forEach(a=>oval(g,x+a[0],y+a[1],a[2],a[3],'#ffd9c8'));g.globalAlpha=1});
+  const ridge=(base,amp,color,k)=>{const pts=[[0,h]];for(let x=0;x<=w+40;x+=40)pts.push([x,base-Math.abs(Math.sin(x*.011+k))*amp-Math.sin(x*.03+k*3)*amp*.18]);pts.push([w,h]);path(g,color,pts)};
+  ridge(h*.82,h*.24,'#4a2a5e',1);
+  // the castle on the far hill
+  {const x=w*.36,y=h*.73,k=h/390,col='#24143a';g.save();g.translate(x,y);g.scale(k,k);
+    path(g,col,[[-130,60],[-80,0],[90,0],[140,60]]);
+    const tower=(tx,tw,th)=>{g.fillStyle=col;g.fillRect(tx-tw/2,-th,tw,th+4);for(let i=0;i<3;i++)g.fillRect(tx-tw/2+i*tw*.4,-th-8,tw*.2,9);path(g,'#1a0d2c',[[tx-tw*.62,-th-7],[tx,-th-40],[tx+tw*.62,-th-7]]);
+      line(g,'#1a0d2c',2,[[tx,-th-40],[tx,-th-58]]);const f=Math.sin(t*4+tx)*3;path(g,flag,[[tx,-th-58],[tx+20,-th-54+f],[tx,-th-47]])};
+    g.fillStyle=col;g.fillRect(-55,-52,110,56);for(let i=0;i<8;i++)g.fillRect(-55+i*15,-60,8,9);tower(-62,28,88);tower(62,28,74);tower(0,36,116);
+    [[-62,-62],[62,-50],[0,-88],[0,-66],[-28,-30],[28,-30]].forEach((p,i)=>{g.globalAlpha=.7+.3*Math.sin(t*5+i*2);g.fillStyle='#ffd36a';g.fillRect(p[0]-3,p[1]-6,6,11)});g.globalAlpha=1;
+    path(g,'#140a20',[[-13,4],[-13,-16],[0,-27],[13,-16],[13,4]]);g.restore()}
+  ridge(h*.93,h*.1,'#2a1740',4);
+  // the knight on his rock
+  const hx=w*.21,gy=h*.87,sc=Math.min(h/255,w/500);
+  path(g,'#1b0f2b',[[0,h],[0,gy+18],[hx-90,gy],[hx+85,gy],[hx+170,gy+34],[w,h-22],[w,h]]);
+  const glow=g.createRadialGradient(hx,gy-80*sc,10,hx,gy-80*sc,120*sc);glow.addColorStop(0,'#ffd27a44');glow.addColorStop(1,'#ffd27a00');g.fillStyle=glow;g.fillRect(0,0,w*.5,h);
+  const cyc=t%6,raise=cyc<1.4?Math.sin(cyc/1.4*Math.PI):0;
+  g.save();g.translate(hx,gy);oval(g,0,2,42*sc,8*sc,'#0006');g.scale(sc,sc*(1+Math.sin(t*2)*.008));knight(g,S.look,{weapon:'sword',swing:lerp(-1,-1.9,raise),shield:0,flag});g.restore();
+  // embers rising
+  for(let i=0;i<34;i++){const p=(t*(.05+(i%7)*.012)+i*.137)%1,x=((i*97.7)%w)+Math.sin(t+i)*14,y=h-p*h*.75;g.globalAlpha=(1-p)*.85;oval(g,x,y,1.4+(i%3)*.7,1.4+(i%3)*.7,i%3?'#ffb03a':'#ffe9a0')}g.globalAlpha=1;
+  const v=g.createLinearGradient(w*.45,0,w,0);v.addColorStop(0,'#0000');v.addColorStop(1,'#0a0618aa');g.fillStyle=v;g.fillRect(0,0,w,h);
 }
 
 function boot(d){load(d);show('home');document.fonts&&document.fonts.ready.then(()=>{})}
