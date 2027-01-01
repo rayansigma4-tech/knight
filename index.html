@@ -171,6 +171,8 @@ p{color:var(--mut);line-height:1.8}
 #shop .card.on{border-color:#ffd36a;box-shadow:0 0 12px #ffd36a66}#shop .card.locked{background:#16121f}
 #shop .card i{font-style:normal;font-size:1.5rem;line-height:1.2}#shop .card b{font-size:.85rem}#shop .card small{font-size:.68rem;line-height:1.6;color:#d8d2ee}
 #shop .card em{font-style:normal;font-size:.66rem;line-height:1.6;color:#ff9a8a}#shop .card button{width:100%;padding:4px;font-size:.74rem}#shop .card button:first-of-type{margin-top:auto}#shop .card button.ghost{background:#ffffff14}
+#svBox{display:none;position:absolute;inset:0;background:#0009;place-items:center;padding:12px;z-index:5;direction:rtl}
+#svBox>div{background:var(--card);border:2px solid #f0b64288;border-radius:18px;padding:14px 20px;text-align:center;width:min(340px,90%);display:flex;flex-direction:column;gap:9px}#svBox h2{margin:0;font-size:1.15rem}#svBox p{margin:0;white-space:pre-line;font-size:.85rem;line-height:1.8}
 </style>
 <script>addEventListener('error',function(e){if(!e.message)return;var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.dir='ltr';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#a11;color:#fff;font:14px monospace;padding:10px;word-break:break-all';d.onclick=function(){d.remove()};document.documentElement.appendChild(d)}d.textContent='ERROR: '+e.message+' @'+e.lineno+':'+e.colno});</script>
 <link rel="manifest" href="manifest.json">
@@ -190,7 +192,7 @@ p{color:var(--mut);line-height:1.8}
     <div id="hmRule">⚔</div>
     <button class="main" id="bPlay">⚔️ شروع ماجرا</button>
     <div class="hmRow"><button id="bEdit">🎨 شوالیه‌ام</button><button id="bTut">🎓 آموزش</button></div>
-    <div id="more"><button id="bDuel"><i>🔥</i>جنگ مذهبی</button><button id="bAlien"><i>👽</i>بیگانگان</button><button id="bShop"><i>🛒</i>فروشگاه</button></div>
+    <div id="more"><button id="bDuel"><i>🔥</i>جنگ مذهبی</button><button id="bAlien"><i>👽</i>بیگانگان</button><button id="bShop"><i>🛒</i>فروشگاه</button><button id="bSurv"><i>🏕</i>بقا</button></div>
   </div>
   <button class="snd">🔊</button>
 </section>
@@ -313,6 +315,7 @@ p{color:var(--mut);line-height:1.8}
   <canvas id="pzCv"></canvas><div id="pzHead"><b id="pzTitle"></b><small id="pzTip"></small></div><button id="pzQuit">✕</button>
 </section>
 
+<div id="svBox"><div><h2 id="svT"></h2><p id="svP"></p><button class="main" id="svGo"></button><button id="svOut"></button></div></div>
 <div id="modal" style="display:none;position:absolute;inset:0;background:#000b;place-items:center;padding:24px;z-index:5">
   <div style="background:var(--card);border-radius:18px;padding:20px;text-align:center;max-width:340px;display:flex;flex-direction:column;gap:12px">
     <h2 id="mT"></h2><p id="mP" style="white-space:pre-line"></p><button class="main" id="mB"></button><button id="mS" style="display:none">رد کردن گفت‌وگو</button>
@@ -607,6 +610,7 @@ function spawn(){
   if(F.kung)return spawnKung();
   if(F.lin)return spawnLin();
   const o=F.duel;
+  if(o?.surv)return spawnSurv();
   if(o){const hp=Math.round((60+o.stars*70)*(o.weapon=='bow'?.7:1));F.arrows=[];boost=o.stars>=4;
     F.e={...brain(),weapon:o.weapon,power:.6+o.stars*.2,face:-1,turn:0,vx:0,x:W-110,hp,max:hp,boss:o.stars>=4,look:o.look,t:1,state:'walk',hit:0};
     F.e.spcd=9;$('eName').textContent=o.name+' '+'★'.repeat(o.stars)+' • '+WPN[o.weapon].n;return}
@@ -715,7 +719,7 @@ function update(dt){
         else{e.hp-=2;say('دفاع کرد!');sfx('block');burst(e.x-40*s,-90,['#fff','#8fe3ff'],16,230);F.shake=4;F.stop=.04;p.x=inArena(p.x-22*s)}
       }else{
       p.combo=p.comboT>0?p.combo+1:1;p.comboT=.75;const fin=p.combo%3==0, d=Math.round((F.kung?MOVEDMG[p.move]*(e.state=='rest'?1.4:1):(e.state=='rest'?20:12)*atkMul()*rmul())*(fin?1.8:1)*(back?1.5:1));
-      e.hp-=d;e.hit=.15;sfx('hit');if(RBUF>0)p.hp=Math.min(100,p.hp+6);if(F.tut)F.tut.hits++;if(fin)sfx('block');burst(e.x-18*s,-95,SPARK,fin?34:14,fin?330:230);F.shake=fin?13:5;F.stop=fin?.11:.045;F.rage=Math.min(100,F.rage+(fin?22:12));
+      e.hp-=d;e.hit=.15;sfx('hit');if(RBUF>0&&!F.duel?.surv)p.hp=Math.min(100,p.hp+6);if(F.tut)F.tut.hits++;if(fin)sfx('block');burst(e.x-18*s,-95,SPARK,fin?34:14,fin?330:230);F.shake=fin?13:5;F.stop=fin?.11:.045;F.rage=Math.min(100,F.rage+(fin?22:12));
       say(back?'از پشت! '+fa(d):fin?'کومبو! '+fa(d):fa(d)+' ضربه!');if(!e.boss){e.state='walk';e.t=.25;e.x+=(fin?55:14)*s}}}}}
   else{
     if(!blocking){if(keys.left)p.x-=280*rspd()*dt;if(keys.right)p.x+=280*rspd()*dt}
@@ -767,11 +771,13 @@ const QUOTES=[
  'تاریخ اسم کسایی رو نگه داشته\nکه دوباره برگشتن به میدون.'];
 let quoteN=0; // the first one shown is the player's own line
 function lose(){F.over=true;F.dead=null;F.corpse='p';play(null);sfx('lose');
+  if(F.duel?.surv)return svEnd(false);
   if(F.lin)return linRound(false);
   if(F.kung){const k=F.kung;modal('شکست خوردی',QUOTES[quoteN++%QUOTES.length],'دوباره',()=>startFight(0,false,null,null,null,{kung:k}));return}
   if(F.duel&&F.duel.ambush){const o=F.duel,land=F.land;modal('شکست خوردی',QUOTES[quoteN++%QUOTES.length],'دوباره',()=>startFight(land,false,o));return}
   modal('شکست خوردی',QUOTES[quoteN++%QUOTES.length],F.duel?'برگشت':'دوباره',()=>{if(F.duel){offer=null;leave()}else startFight(F.land,F.side,null,F.alien)})}
 function win(){const p=F.p;F.dead=null;
+  if(F.duel?.surv)return svWin();
   if(F.lin){F.corpse='e';return linRound(true)}
   if(F.kung){const n=F.kung.stage,first=n>=kungDone(),coins=first?100+n*20:30+n*5;F.over=true;F.corpse='e';play(null);sfx('win');
     for(let i=0;i<5;i++)burst(W*(i+.5)/5,-260,['#d8432f','#f0b642','#fff1b0'],14,160,220);if(first)S.kung=n+1;S.coins+=coins;save();
@@ -864,7 +870,7 @@ function render(){
   if(F.msgT>0){g.font='900 30px Vazirmatn,Tahoma';g.fillStyle='#fff';g.strokeStyle='#000a';g.lineWidth=5;g.strokeText(F.msg,W/2,72);g.fillText(F.msg,W/2,72)}
 }
 function leave(){if(F.duel&&F.duel.ambush){rainSound(false);F=null;cancelRide();return}$('fight').classList.remove('tut');rainSound(false);const to=F.kung||F.lin?'temple':F.alien?'alien':F.duel?'duel':'map';play('menu');F=null;cancelAnimationFrame(raf);keys={};show(to)}
-$('bQuit').onclick=leave;
+$('bQuit').onclick=()=>F?.duel?.surv?svQuit():leave();
 document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
   b.onpointerdown=ev=>{ev.preventDefault();try{b.setPointerCapture(ev.pointerId)}catch(e){}keys[k]=true};
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[k]=false;
@@ -1406,13 +1412,13 @@ const ENDING=()=>[
 const SPECIALS=['💥 گرزِ زمین‌کوب: بپر!','⚡ یورش برق‌آسا: بپر یا جاخالی بده!','🏹 باران تیر: از دایره‌ها دور شو!','🔱 سه نیزهٔ پیاپی: دفاع کن!','🌪 طوفان شن: پشت سرت رو بپا!','☄️ پرش کوبنده: فرار کن!'];
 function shockwave(x,dmg){[-1,1].forEach(d=>F.waves.push({x,dir:d,dmg,hit:false}));burst(x,-8,['#c9a77d','#8a6a4a','#fff'],40,360,900);F.shake=18;sfx('fall')}
 function special(dt,s){ // returns nothing; while e.state is 'special' the normal AI stands still
-  const e=F.e,p=F.p,k=F.lin?[1,5,0][F.lin.w+F.lin.l]:F.land;
+  const e=F.e,p=F.p;let k=e.sp?.k??(F.lin?[1,5,0][F.lin.w+F.lin.l]:F.land);
   F.waves=F.waves.filter(w=>{w.x+=w.dir*380*dt;if(!w.hit&&Math.abs(w.x-p.x)<26&&p.y>-45){w.hit=true;hurt(w.dmg,true,false,-w.dir)}return w.x>-40&&w.x<W+40});
   F.sand=Math.max(0,F.sand-dt);
-  if(!e.boss||F.duel||F.alien||F.side||F.tut||F.kung)return;
+  const surv=F.duel?.surv;if(surv?!e.abil?.length:(!e.boss||F.duel||F.alien||F.side||F.tut||F.kung))return;
   if(e.state!='special'){e.sp=null;e.spcd-=dt;
     if(e.spcd<=0&&(e.state=='walk'||e.state=='rest')&&e.stun<=0&&e.y>=0&&e.x>=34&&e.x<=W-34){
-      e.spcd=e.hp<e.max/2?5:7;e.state='special';e.guard=0;e.mv=0;e.face=-s;e.sp={t:0,n:0,dir:-s};say(SPECIALS[k]);F.msgT=1.4;sfx('heavy')}
+      e.spcd=e.hp<e.max/2?5:7;e.state='special';e.guard=0;e.mv=0;e.face=-s;if(surv)k=pick(e.abil);e.sp={t:0,n:0,dir:-s,k};say(SPECIALS[k]);F.msgT=1.4;sfx('heavy')}
     return}
   const q=e.sp,d=Math.round(20*e.power);q.t+=dt;
   const end=()=>{e.state='rest';e.t=e.dur=.9;e.y=0;e.sp=null};
@@ -2212,6 +2218,7 @@ function homeShow(){
   $('hmCoins').textContent='🪙 '+fa(S.coins);
   $('hmChap').textContent=S.c3?.done?'👑 نگهبان تاج':S.c3?.seen?'🌑 فصل سوم':S.ice?.done?'🏆 فصل ۲ تمام شد':S.chapter1?'❄️ فصل دوم':'📖 فصل اول';
   $('hmName').textContent='🛡 '+S.name;
+  $('bSurv').innerHTML='<i>🏕</i>بقا'+(S.surv?.best?' 🏆'+fa(S.surv.best):'');
   cancelAnimationFrame(hmRaf);const loop=()=>{if(!$('home').classList.contains('on'))return;homePaint();hmRaf=requestAnimationFrame(loop)};loop();
 }
 function homePaint(){
@@ -2678,6 +2685,61 @@ document.querySelectorAll('#c3 [data-x]').forEach(b=>{const k=b.dataset.x;
 const XKM={ArrowLeft:'left',ArrowRight:'right',z:'roll',x:'block',c:'rage',q:'swap',v:'ally',ArrowUp:'jump',' ':'atk'};
 addEventListener('keydown',e=>{if(X&&XKM[e.key]){xk[XKM[e.key]]=true;e.preventDefault()}});
 addEventListener('keyup',e=>{if(XKM[e.key])xk[XKM[e.key]]=false});
+
+/* ---------- survival: one health bar against an endless line ---------- */
+const sv=()=>S.surv||(S.surv={best:0});
+const SVN=['ولگرد','راهزن','مزدور','شکارچی','گلادیاتور','جلاد','شبگرد','یاغی'];
+const SVG_=['غول','دیو','هیولا','سردار سیاه'];
+const svGiant=n=>n%5==0;
+function svFoe(n){ // n counts from 1
+  const giant=svGiant(n),rnd5=()=>Math.floor(Math.random()*5);
+  let many=0;
+  if(giant)many=n>=15?3:n>=10?2:1;
+  else if(n>=18)many=Math.random()<.65?2:1;
+  else if(n>=12)many=Math.random()<.6?(Math.random()<.35?2:1):0;
+  else if(n>=8)many=Math.random()<.3?1:0;
+  const abil=[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,many);
+  const weapons=n<3?['sword','mace','khopesh']:['sword','spear','axe','mace','katana','khopesh','naginata',...(giant?[]:['bow'])];
+  return{giant,abil,weapon:pick(weapons),name:(giant?'👹 '+pick(SVG_):pick(SVN))+' '+pick(ZNAMES),
+    look:{nat:0,skin:rnd5(),hair:rnd5(),hairc:rnd5(),eye:rnd5(),eyec:rnd5(),nose:rnd5(),chin:rnd5(),ear:0,cloth:1+rnd5(),hat:pick(giant?[2,4,5]:[0,1,3,4]),acc:pick(giant?[3,5]:[0,1,3,5])}};
+}
+function spawnSurv(){
+  const o=F.duel,n=o.n,f=svFoe(n);o.stars=Math.min(5,1+(n-1)/4);o.foe=f;F.rank=Math.min(4,o.stars-1);
+  const hp=Math.round((65+n*22)*(f.giant?2.2:1)*(f.weapon=='bow'?.7:1));F.arrows=[];boost=f.giant||n>=12;
+  F.e={...brain(),weapon:f.weapon,power:Math.min(2,.5+n*.055)*(f.giant?1.12:1),face:-1,turn:0,vx:0,x:W-110,hp,max:hp,boss:f.giant,abil:f.abil,look:f.look,t:1,state:'walk',hit:0,spcd:3,sp:null};
+  $('eName').textContent=fa(n)+'. '+f.name+(f.abil.length?' • '+f.abil.map(k=>SPECIALS[k].split(' ')[0]).join(''):'');
+}
+const svPay=(n,giant)=>Math.round((40+Math.random()*80+n*15)*(giant?4:1)/5)*5;
+function svStart(){
+  const land=Math.floor(Math.random()*COUNTRIES.length);
+  startFight(land,false,{surv:true,n:1,pot:0,stars:1});say('🏕 بقا! جونت دیگه پر نمی‌شه');F.msgT=2.2;
+}
+function svAsk(title,text,main,mainFn,other,otherFn){
+  $('svT').textContent=title;$('svP').textContent=text;$('svGo').textContent=main;$('svOut').textContent=other;$('svBox').style.display='grid';
+  const done=fn=>()=>{$('svBox').style.display='none';sfx('block');fn()};$('svGo').onclick=done(mainFn);$('svOut').onclick=done(otherFn);
+}
+function svEnd(win){ // leaving alive keeps the whole pot, falling keeps half
+  const o=F.duel,kept=win?o.pot:Math.floor(o.pot/2),beat=o.n-1;S.coins+=kept;const rec=beat>sv().best;if(rec)sv().best=beat;save();
+  F.over=true;F.paused=true;rageReset();
+  modal(win?'💰 سالم برگشتی!':'💀 از پا افتادی',`دشمن‌های شکست‌خورده: ${fa(beat)}\nسکه‌ای که گرفتی: 🪙 ${fa(kept)}`+(!win&&o.pot?` (نصفِ ${fa(o.pot)})`:'')+(rec&&beat?'\n🏆 رکورد جدید!':`\nرکورد: ${fa(sv().best)}`),'برگشت',()=>{rainSound(false);F=null;cancelAnimationFrame(raf);keys={};play('menu');show('home')});
+}
+function svWin(){
+  const o=F.duel,p=F.p;F.over=true;F.corpse='e';keys={};sfx('win');
+  const pay=svPay(o.n,o.foe.giant);o.pot+=pay;o.n++;if(o.n-1>sv().best){sv().best=o.n-1;save();o.rec=true}
+  for(let i=0;i<5;i++)burst(W*(i+.5)/5,-260,['#f0b642','#ffd76a','#fff1b0'],12,160,220);
+  const next=o.n,warn=svGiant(next)?'\n👹 بعدی یه غوله!':'';
+  svAsk((o.foe.giant?'👹 غول افتاد!':'✅ دشمن '+fa(o.n-1)+' افتاد!'),`🪙 +${fa(pay)} • مجموع: ${fa(o.pot)}\n❤ جونت: ${fa(Math.max(1,Math.round(p.hp)))} از ۱۰۰ (پر نمی‌شه)${warn}`,
+    'دشمن بعدی ⚔',()=>{if(!F)return;if(o.foe.giant){let l;do l=Math.floor(Math.random()*COUNTRIES.length);while(l==F.land);F.land=l;play(l);F.cracks=[]}
+      F.over=false;F.corpse=null;F.dead=null;F.minions=[];F.meteors=[];F.arrows=[];F.waves=[];F.sand=0;RBUF=0;ICED=[];spawn();if(p.x>W/2){F.e.x=-60;F.e.face=1}else F.e.x=W+60;say(F.e.boss?'👹 غول!':'دشمن '+fa(o.n));if(F.e.boss)sfx('heavy')},
+    `برداشتن 🪙${fa(o.pot)} و خروج`,()=>{if(F)svEnd(true)});
+}
+function svQuit(){
+  if(F.over||F.paused||F.dead)return;F.paused=true;keys={};
+  svAsk('تسلیم می‌شی؟',`الان وسط مبارزه‌ای؛ اگه بری، فقط نصف سکه‌ها (🪙${fa(Math.floor(F.duel.pot/2))}) رو می‌بری.`,'ادامهٔ مبارزه',()=>{if(F)F.paused=false},'تسلیم',()=>{if(F)svEnd(false)});
+}
+$('bSurv').onclick=()=>{sfx('block');modal('🏕 حالت بقا',`دشمن‌ها یکی‌یکی می‌آن و سخت‌تر می‌شن.\nجونت بین مبارزه‌ها پر نمی‌شه.\nهر ۵ تا یه غول با جایزهٔ ۴ برابر.\nبعد هر برد می‌تونی با سکه‌ها بری؛ اگه بیفتی نصفش می‌پره.\n🏆 رکورد تو: ${fa(sv().best)}`,'شروع',svStart);
+  $('mS').textContent='برگشت';$('mS').style.display='';$('mS').onclick=()=>{$('modal').style.display='none';$('mS').style.display='none';$('mS').textContent='رد کردن گفت‌وگو'};
+  const go=$('mB').onclick;$('mB').onclick=()=>{$('mS').style.display='none';$('mS').textContent='رد کردن گفت‌وگو';go()}};
 
 function boot(d){load(d);show('home');document.fonts&&document.fonts.ready.then(()=>{})}
 window.claude?.hot?.snapshot(()=>S);
